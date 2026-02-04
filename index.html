@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mortgage Income Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Mortgage Professional Toolkit</p>
+        <h1>Income Calculator</h1>
+        <p class="subhead">
+          Capture W-2, self-employed, K-1, retirement, and other income sources in one place and
+          instantly calculate qualifying annual and monthly totals.
+        </p>
+      </div>
+      <div class="summary-card" aria-live="polite">
+        <h2>Totals</h2>
+        <div class="totals-grid">
+          <div>
+            <p class="label">Annual qualifying income</p>
+            <p id="annual-total" class="total">$0</p>
+          </div>
+          <div>
+            <p class="label">Monthly qualifying income</p>
+            <p id="monthly-total" class="total">$0</p>
+          </div>
+        </div>
+        <p class="hint">Totals update automatically as you type.</p>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card" aria-labelledby="w2-income">
+        <div class="card-header">
+          <h2 id="w2-income">W-2 Income</h2>
+          <p>Use averages for overtime, bonus, and commissions when required.</p>
+        </div>
+        <div class="grid-2">
+          <label>
+            Base salary or hourly (annual)
+            <input type="number" inputmode="decimal" class="money" data-category="w2" />
+          </label>
+          <label>
+            Overtime (annualized)
+            <input type="number" inputmode="decimal" class="money" data-category="w2" />
+          </label>
+          <label>
+            Bonus (annualized)
+            <input type="number" inputmode="decimal" class="money" data-category="w2" />
+          </label>
+          <label>
+            Commission (annualized)
+            <input type="number" inputmode="decimal" class="money" data-category="w2" />
+          </label>
+          <label>
+            Other W-2 income
+            <input type="number" inputmode="decimal" class="money" data-category="w2" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="self-employed">
+        <div class="card-header">
+          <h2 id="self-employed">Self-Employed Income (Schedule C / 1120S / 1065)</h2>
+          <p>Enter net income and add-backs for each year to calculate an adjusted average.</p>
+        </div>
+        <div class="toggle-row" role="radiogroup" aria-label="Self-employed averaging">
+          <label>
+            <input type="radio" name="self-employed-mode" value="average" checked />
+            Use two-year average
+          </label>
+          <label>
+            <input type="radio" name="self-employed-mode" value="recent" />
+            Use most recent year only
+          </label>
+        </div>
+        <div class="grid-3">
+          <div>
+            <h3>Year 1</h3>
+            <label>
+              Net income
+              <input type="number" inputmode="decimal" class="money" data-self="year1" />
+            </label>
+            <label>
+              Add-backs (depreciation, depletion, amortization)
+              <input type="number" inputmode="decimal" class="money" data-self="year1-add" />
+            </label>
+            <label>
+              Non-recurring losses / expenses
+              <input type="number" inputmode="decimal" class="money" data-self="year1-sub" />
+            </label>
+          </div>
+          <div>
+            <h3>Year 2</h3>
+            <label>
+              Net income
+              <input type="number" inputmode="decimal" class="money" data-self="year2" />
+            </label>
+            <label>
+              Add-backs (depreciation, depletion, amortization)
+              <input type="number" inputmode="decimal" class="money" data-self="year2-add" />
+            </label>
+            <label>
+              Non-recurring losses / expenses
+              <input type="number" inputmode="decimal" class="money" data-self="year2-sub" />
+            </label>
+          </div>
+          <div class="result-panel">
+            <p class="label">Adjusted self-employed income</p>
+            <p id="self-employed-total" class="section-total">$0</p>
+            <p class="hint">Based on the selected averaging method.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="k1-income">
+        <div class="card-header">
+          <h2 id="k1-income">K-1 Income</h2>
+          <p>Capture ordinary business income, guaranteed payments, and add-backs.</p>
+        </div>
+        <div class="toggle-row" role="radiogroup" aria-label="K-1 averaging">
+          <label>
+            <input type="radio" name="k1-mode" value="average" checked />
+            Use two-year average
+          </label>
+          <label>
+            <input type="radio" name="k1-mode" value="recent" />
+            Use most recent year only
+          </label>
+        </div>
+        <div class="grid-3">
+          <div>
+            <h3>Year 1</h3>
+            <label>
+              Ordinary business income
+              <input type="number" inputmode="decimal" class="money" data-k1="year1" />
+            </label>
+            <label>
+              Guaranteed payments
+              <input type="number" inputmode="decimal" class="money" data-k1="year1-gp" />
+            </label>
+            <label>
+              Depreciation add-backs
+              <input type="number" inputmode="decimal" class="money" data-k1="year1-add" />
+            </label>
+          </div>
+          <div>
+            <h3>Year 2</h3>
+            <label>
+              Ordinary business income
+              <input type="number" inputmode="decimal" class="money" data-k1="year2" />
+            </label>
+            <label>
+              Guaranteed payments
+              <input type="number" inputmode="decimal" class="money" data-k1="year2-gp" />
+            </label>
+            <label>
+              Depreciation add-backs
+              <input type="number" inputmode="decimal" class="money" data-k1="year2-add" />
+            </label>
+          </div>
+          <div class="result-panel">
+            <p class="label">Adjusted K-1 income</p>
+            <p id="k1-total" class="section-total">$0</p>
+            <p class="hint">Includes guaranteed payments and add-backs.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="retirement-income">
+        <div class="card-header">
+          <h2 id="retirement-income">Retirement &amp; Fixed Income</h2>
+          <p>Include pensions, Social Security, annuities, and distributions.</p>
+        </div>
+        <div class="grid-2">
+          <label>
+            Pension
+            <input type="number" inputmode="decimal" class="money" data-category="retirement" />
+          </label>
+          <label>
+            Social Security
+            <input type="number" inputmode="decimal" class="money" data-category="retirement" />
+          </label>
+          <label>
+            Annuity
+            <input type="number" inputmode="decimal" class="money" data-category="retirement" />
+          </label>
+          <label>
+            IRA / 401(k) distributions
+            <input type="number" inputmode="decimal" class="money" data-category="retirement" />
+          </label>
+          <label>
+            Other fixed income
+            <input type="number" inputmode="decimal" class="money" data-category="retirement" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="other-income">
+        <div class="card-header">
+          <h2 id="other-income">Additional Income</h2>
+          <p>Add rental income, alimony, child support, or any custom income lines.</p>
+        </div>
+        <div id="other-income-list" class="other-list">
+          <div class="other-row">
+            <input type="text" placeholder="Description" aria-label="Other income description" />
+            <input
+              type="number"
+              inputmode="decimal"
+              class="money"
+              data-category="other"
+              placeholder="Annual amount"
+              aria-label="Other income amount"
+            />
+            <button type="button" class="ghost" aria-label="Remove income line" disabled>
+              Remove
+            </button>
+          </div>
+        </div>
+        <button type="button" id="add-income" class="primary">Add another income line</button>
+      </section>
+
+      <section class="card" aria-labelledby="summary">
+        <div class="card-header">
+          <h2 id="summary">Category Breakdown</h2>
+          <p>Use the breakdown to quickly confirm the qualifying totals by income type.</p>
+        </div>
+        <div class="breakdown">
+          <div>
+            <p class="label">W-2</p>
+            <p id="w2-total" class="section-total">$0</p>
+          </div>
+          <div>
+            <p class="label">Self-employed</p>
+            <p id="self-employed-total-summary" class="section-total">$0</p>
+          </div>
+          <div>
+            <p class="label">K-1</p>
+            <p id="k1-total-summary" class="section-total">$0</p>
+          </div>
+          <div>
+            <p class="label">Retirement</p>
+            <p id="retirement-total" class="section-total">$0</p>
+          </div>
+          <div>
+            <p class="label">Other</p>
+            <p id="other-total" class="section-total">$0</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Disclaimer: This calculator provides a structured way to summarize income sources. Always
+        verify against current underwriting guidelines.
+      </p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
